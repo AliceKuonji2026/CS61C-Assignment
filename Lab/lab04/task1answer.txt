@@ -1,0 +1,12 @@
+1.
+(1)some register save the nesscissary value for the environment.
+we should save the environment data before jumping to the next program,so that the computer can return the true environment for the original program
+
+(2)add t0,s0,x0 means that set t0 the value of s0.lw t0,0(sp) means that get the value of adress(offset 0)
+
+3.bugs:
+(1)need to save "temporary register" before call the target function and restore the register
+(2)the offset of array address by the count did not multitute 4
+(3)    lw t1,0(s0)      # load the address of the array of current node into t1
+(4)    lw a0, 8(s0)        # load the address of the next node into a0
+(5)    lw a1, 0(s1) → add a1, s1, x0  s1 已经是函数地址，递归时直接把它放回 a1；不要再解引用。

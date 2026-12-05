@@ -77,6 +77,10 @@ main:
 # Think: why might having a1 be useful?
 f:
     # YOUR CODE GOES HERE!
+    addi t0,a0,3
+    slli t1,t0,2
+    add t1,a1,t1
+    lw a0,0(t1)
 
     jr ra               # Always remember to jr ra after your function!
 
@@ -97,3 +101,9 @@ print_newline:
     li a0, 11
     ecall
     jr    ra
+
+malloc:
+    mv a1, a0       # 把要申请的字节数放进 a1
+    li a0, 9        # ecall 9：在堆上分配 a1 字节内存
+    ecall           # 分配到的新内存首地址会返回在 a0 中
+    jr ra
